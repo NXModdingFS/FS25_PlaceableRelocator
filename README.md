@@ -2,7 +2,7 @@
 > Edits of this mod file are not permitted.
 > You may submit a bug report via the Github Repo, however, the prefered method is through our discord this allows us to easily ask questions should I need more evidence https://discord.gg/aDTTXAhE2m
 
-Tired of selling and rebuilding placeables just to move them a few metres? Placeable Mover lets you pick up any owned placeable in construction mode and reposition it exactly where you want — no cost, no rebuild.
+Tired of selling and rebuilding placeables just to move them a few metres? Placeable Relocator lets you pick up any owned placeable in construction mode and reposition it exactly where you want — no cost, no rebuild.
 
 Features:
 - Move button added directly to the placeable info dialog
