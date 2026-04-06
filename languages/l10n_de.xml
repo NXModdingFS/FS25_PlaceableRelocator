@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+<texts>
+    <text name="nxmpr_move_button"              text="Bewegen"/>
+    <text name="nxmpr_hud_title"                text="OBJEKT BEWEGEN AKTIV"/>
+    <text name="nxmpr_hud_line1"                text="Links ziehen: bewegen  |  Bild Auf/Ab: Höhe"/>
+    <text name="nxmpr_hud_line2"                text="R/F: 5 Grad drehen  |  Entf: zurücksetzen  |  M: bestätigen"/>
+    <text name="nxmpr_hud_line3"                text="Vorschaumodus aktiv  |  Esc/Zurück: abbrechen"/>
+    <text name="nxmpr_cancel_back"              text="Bewegen abbrechen"/>
+    <text name="nxmpr_preview_label"            text="Ursprungsposition"/>
+    <text name="nxmpr_help_move"                text="Objekt bewegen"/>
+    <text name="nxmpr_help_height_up"           text="Objekt anheben"/>
+    <text name="nxmpr_help_height_down"         text="Objekt absenken"/>
+    <text name="nxmpr_help_rotate_left"         text="Nach links drehen"/>
+    <text name="nxmpr_help_rotate_right"        text="Nach rechts drehen"/>
+    <text name="nxmpr_help_reset"               text="Position zurücksetzen"/>
+    <text name="nxmpr_help_confirm"             text="Bewegen bestätigen"/>
+    <text name="nxmpr_reset"                    text="Position zurückgesetzt"/>
+    <text name="nxmpr_unsupported"              text="Ausgewähltes Objekt kann nicht bewegt werden."/>
+    <text name="nxmpr_animal_pen_blocked"       text="Tiergehege werden von Objekt Verschieber derzeit nicht unterstützt."/>
+    <text name="nxmpr_started"                  text="Bewegungsmodus gestartet"/>
+    <text name="nxmpr_confirmed"                text="Objektposition gespeichert"/>
+    <text name="nxmpr_terrain_refresh_started"  text="Boden am neuen Ort wird aktualisiert"/>
+    <text name="nxmpr_terrain_refresh_done"     text="Boden am neuen Ort aktualisiert"/>
+    <text name="nxmpr_terrain_refresh_failed"   text="Bodenaktualisierung konnte für dieses Objekt nicht angewendet werden"/>
+    <text name="nxmpr_cancelled"                text="Bewegung abgebrochen"/>
+</texts>
+</l10n>

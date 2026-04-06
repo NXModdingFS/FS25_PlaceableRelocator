@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="105">
+    <author>NX Modding</author>
+    <version>1.0.0.0</version>
+    <title>
+    <en>Placeable Relocator</en>
+    <de>Objekt Verschieber</de>
+</title>
+        <description>
+        <en><![CDATA[
+Tired of selling and rebuilding placeables just to move them a few metres? Placeable Relocator lets you pick up any owned placeable in construction mode and reposition it exactly where you want — no cost, no rebuild.
+
+Features:
+- Move button added directly to the placeable info dialog
+- Left-drag to move the placeable freely across the terrain
+- Click and drag the yellow handle on the rotation ring to rotate smoothly
+- Live rotation indicator shows degrees turned from the starting angle
+- Page Up / Page Down (or D-pad Up/Down) to adjust height above ground
+- Ground terrain is refreshed at the new location after confirming
+- Best-effort restore of the old ground to reduce leftover muddy patches
+- Full controller support with rebindable actions
+- All controls shown in the built-in on-screen help menu
+
+Controls (mouse & keyboard):
+- Left drag inside ring: move
+- Left drag yellow handle on ring: rotate
+- R / F: rotate left / right in 5 degree steps
+- Page Up / Page Down: raise / lower
+- Delete: reset to original position
+- M: confirm and save
+- Esc / Back: cancel and restore
+
+Controls (gamepad — defaults, all rebindable):
+- Left stick drag: move
+- D-pad Left / Right: rotate
+- D-pad Up / Down: raise / lower
+- X / Square: reset
+- A / Cross: confirm
+
+Note:
+- Animal pens cannot be moved as their fence networks do not relocate safely with the building
+
+        ]]></en>
+        <de><![CDATA[
+Leid vom Verkaufen und Neubauen von Objekten, nur um sie ein paar Meter zu verschieben? Objekt Verschieber ermöglicht es dir, jedes eigene platzierbare Objekt im Baumodus aufzuheben und genau dort neu zu positionieren, wo du es haben möchtest — ohne Kosten, ohne Neuaufbau.
+
+Funktionen:
+- Bewegen-Button direkt im Informationsfenster des Objekts
+- Linksklick-Ziehen zum freien Verschieben auf dem Terrain
+- Gelben Griff am Rotationsring ziehen für flüssiges Drehen
+- Live-Rotationsanzeige zeigt die gedrehten Grad vom Startwinkel
+- Bild Auf / Bild Ab (oder D-Pad Oben/Unten) zur Höhenanpassung
+- Boden am neuen Ort wird nach dem Bestätigen aktualisiert
+- Bestmögliche Wiederherstellung des alten Bodens zur Reduzierung schlammiger Flecken
+- Vollständige Controller-Unterstützung mit neu belegbaren Aktionen
+- Alle Steuerungshinweise im eingebauten Bildschirm-Hilfemenü
+
+Steuerung (Maus & Tastatur):
+- Links-Ziehen innerhalb des Rings: bewegen
+- Gelben Griff am Ring ziehen: drehen
+- R / F: links / rechts in 5-Grad-Schritten drehen
+- Bild Auf / Bild Ab: anheben / absenken
+- Entf: auf Ursprungsposition zurücksetzen
+- M: bestätigen und speichern
+- Esc / Zurück: abbrechen und wiederherstellen
+
+Steuerung (Gamepad — Standardbelegung, alle neu belegbar):
+- Linker Stick ziehen: bewegen
+- D-Pad Links / Rechts: drehen
+- D-Pad Oben / Unten: anheben / absenken
+- X / Quadrat: zurücksetzen
+- A / Kreuz: bestätigen
+
+Hinweis:
+- Tiergehege können nicht verschoben werden, da ihre Zaun-Netzwerke sich nicht sicher mit dem Gebäude verlagern lassen
+
+        ]]></de>
+    </description>
+    <iconFilename>icon_placeablerelocator.dds</iconFilename>
+    <multiplayer supported="true" />
+    <actions>
+        <action name="PM_MOVE_HEIGHT_UP" />
+        <action name="PM_MOVE_HEIGHT_DOWN" />
+        <action name="PM_ROTATE_LEFT" />
+        <action name="PM_ROTATE_RIGHT" />
+        <action name="PM_RESET" />
+        <action name="PM_CONFIRM" />
+    </actions>
+    <inputBinding>
+        <actionBinding action="PM_MOVE_HEIGHT_UP">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_pageup" />
+            <binding device="GAMEPAD" input="DPAD_UP" />
+        </actionBinding>
+        <actionBinding action="PM_MOVE_HEIGHT_DOWN">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_pagedown" />
+            <binding device="GAMEPAD" input="DPAD_DOWN" />
+        </actionBinding>
+        <actionBinding action="PM_ROTATE_LEFT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_r" />
+            <binding device="GAMEPAD" input="DPAD_LEFT" />
+        </actionBinding>
+        <actionBinding action="PM_ROTATE_RIGHT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_f" />
+            <binding device="GAMEPAD" input="DPAD_RIGHT" />
+        </actionBinding>
+        <actionBinding action="PM_RESET">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_delete" />
+            <binding device="GAMEPAD" input="BUTTON_3" />
+        </actionBinding>
+        <actionBinding action="PM_CONFIRM">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_m" />
+            <binding device="GAMEPAD" input="BUTTON_1" />
+        </actionBinding>
+    </inputBinding>
+    <l10n filenamePrefix="languages/l10n"/>
+    <extraSourceFiles>
+        <sourceFile filename="src/PlaceableMover.lua" />
+        <sourceFile filename="src/PlaceableMoverUtils.lua" />
+        <sourceFile filename="src/PlaceableMoverGround.lua" />
+        <sourceFile filename="src/PlaceableMoverValidation.lua" />
+        <sourceFile filename="src/PlaceableMoverInput.lua" />
+        <sourceFile filename="src/PlaceableMoverUI.lua" />
+        <sourceFile filename="src/PlaceableMoverHooks.lua" />
+        <sourceFile filename="src/PlaceableMoverLifecycle.lua" />
+    </extraSourceFiles>
+</modDesc>

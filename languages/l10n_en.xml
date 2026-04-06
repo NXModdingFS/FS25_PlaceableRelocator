@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+<texts>
+    <text name="nxmpr_move_button"              text="Move"/>
+    <text name="nxmpr_hud_title"                text="PLACEABLE RELOCATOR ACTIVE"/>
+    <text name="nxmpr_hud_line1"                text="Left drag: move  |  Page Up/Down: height"/>
+    <text name="nxmpr_hud_line2"                text="R/F: rotate 5deg  |  Delete: reset  |  M: confirm"/>
+    <text name="nxmpr_hud_line3"                text="Preview mode active  |  Esc/Back: cancel"/>
+    <text name="nxmpr_cancel_back"              text="Cancel Move"/>
+    <text name="nxmpr_preview_label"            text="Original position"/>
+    <text name="nxmpr_help_move"                text="Move placeable"/>
+    <text name="nxmpr_help_height_up"           text="Raise placeable"/>
+    <text name="nxmpr_help_height_down"         text="Lower placeable"/>
+    <text name="nxmpr_help_rotate_left"         text="Rotate left"/>
+    <text name="nxmpr_help_rotate_right"        text="Rotate right"/>
+    <text name="nxmpr_help_reset"               text="Reset position"/>
+    <text name="nxmpr_help_confirm"             text="Confirm move"/>
+    <text name="nxmpr_reset"                    text="Position reset"/>
+    <text name="nxmpr_unsupported"              text="Selected placeable cannot be moved."/>
+    <text name="nxmpr_animal_pen_blocked"       text="Animal pens are not supported by Placeable Relocator yet."/>
+    <text name="nxmpr_started"                  text="Move mode started"/>
+    <text name="nxmpr_confirmed"                text="Placeable position saved"/>
+    <text name="nxmpr_terrain_refresh_started"  text="Refreshing ground at new location"/>
+    <text name="nxmpr_terrain_refresh_done"     text="Ground refreshed at new location"/>
+    <text name="nxmpr_terrain_refresh_failed"   text="Ground refresh could not be applied for this placeable"/>
+    <text name="nxmpr_cancelled"                text="Move cancelled"/>
+</texts>
+</l10n>
