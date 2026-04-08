@@ -42,6 +42,8 @@ function NXMPR:startMoveMode(placeable, initialTransform)
         pcall(function() placeable:removeFromPhysics() end)
     end
 
+    self.ringRadius = self:getPlaceableRingRadius(placeable)
+
     self.isActive = true
     self:clearDragState()
     self:updateBackText(false)
@@ -81,6 +83,7 @@ function NXMPR:stopMoveMode(confirm)
     self.fHoldTimeMs         = 0
     self.pendingRestoreFrames    = 0
     self.pendingRestoreTransform = nil
+    self.ringRadius              = nil
 
     self:clearDragState()
     self:updateBackText(true)

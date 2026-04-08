@@ -46,7 +46,7 @@ function NXMPR:registerHelpActionEvents()
     end
 
     local actions = {
-        {name = InputAction.PM_MOVE_HEIGHT_UP,  text = self:t("nxmpr_help_height_up")},
+        {name = InputAction.PM_MOVE_HEIGHT_UP,   text = self:t("nxmpr_help_height_up")},
         {name = InputAction.PM_MOVE_HEIGHT_DOWN, text = self:t("nxmpr_help_height_down")},
         {name = InputAction.PM_ROTATE_LEFT,      text = self:t("nxmpr_help_rotate_left")},
         {name = InputAction.PM_ROTATE_RIGHT,     text = self:t("nxmpr_help_rotate_right")},
@@ -94,7 +94,7 @@ function NXMPR:drawRotationRing()
     local rotY   = self.lockedRotationY or 0
     local origY  = (self.originalTransform ~= nil) and (self.originalTransform.rotation.y or 0) or rotY
     local y      = self:getTerrainHeight(position.x, position.z) + 0.15
-    local radius = PlaceableMover.RING_RADIUS or 5.0
+    local radius = self.ringRadius or PlaceableMover.RING_RADIUS or 5.0
 
     -- Compute signed delta, clamped to -180..180
     local delta = rotY - origY

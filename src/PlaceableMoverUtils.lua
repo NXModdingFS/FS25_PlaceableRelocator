@@ -85,6 +85,53 @@ function NXMPR:applyTransform(placeable, position, rotation)
     end
 end
 
+-- Computes the ring radius for a placeable so the ring always sits outside it.
+-- Walks the scene graph, combining each node's world distance from the root with
+-- half its shape diagonal, giving the max reach in XZ. Falls back to 5 m minimum.
+function NXMPR:getPlaceableRingRadius(placeable)
+    local MARGIN    = 2.0
+    local MINIMUM   = PlaceableMover.RING_RADIUS or 5.0
+    local MAX_DEPTH = 7   -- enough to find structural geometry without visiting decoration detail
+
+    if placeable == nil or placeable.rootNode == nil then return MINIMUM end
+
+    local cx, _, cz = getWorldTranslation(placeable.rootNode)
+    local maxR = 0
+
+    local function walk(node, depth)
+        if node == nil or depth > MAX_DEPTH then return end
+
+        -- Distance of this node's pivot from the placeable centre in XZ
+        local nx, _, nz = getWorldTranslation(node)
+        local pivotDist = math.sqrt((nx - cx)^2 + (nz - cz)^2)
+
+        -- If this node is a shape, add half its XZ diagonal as extra reach
+        local shapeReach = 0
+        if getShapeSize ~= nil then
+            local ok, sx, sy, sz = pcall(getShapeSize, node)
+            if ok and sx ~= nil and sx > 0 then
+                shapeReach = math.sqrt(sx * sx + sz * sz) * 0.5
+            end
+        end
+
+        local r = pivotDist + shapeReach
+        if r > maxR then maxR = r end
+
+        local n = getNumOfChildren(node)
+        for i = 0, n - 1 do
+            walk(getChildAt(node, i), depth + 1)
+        end
+    end
+
+    pcall(walk, placeable.rootNode, 0)
+
+    if maxR > 1.0 then
+        return math.max(MINIMUM, maxR + MARGIN)
+    end
+
+    return MINIMUM
+end
+
 function NXMPR:resolveStoreItemForPlaceable(placeable)
     if placeable == nil then return nil end
     if placeable.storeItem ~= nil then return placeable.storeItem end

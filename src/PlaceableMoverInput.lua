@@ -12,13 +12,14 @@ function NXMPR:isAnyKeyDown(...)
     return false
 end
 
--- Reads the current digital state of a named input action (works for keyboard AND gamepad).
+-- Reads the current digital state of a named input action.
 -- Falls back to a raw key check if the binding system is unavailable.
 local function actionDown(actionName, fallbackFn)
     if g_inputBinding ~= nil and g_inputBinding.getDigitalInputValue ~= nil then
         local action = InputAction and InputAction[actionName]
         if action ~= nil then
-            return g_inputBinding:getDigitalInputValue(action) == true
+            local v = g_inputBinding:getDigitalInputValue(action)
+            return v ~= nil and v ~= false and v ~= 0
         end
     end
     return fallbackFn and fallbackFn() or false
@@ -72,7 +73,7 @@ function NXMPR:handleMouseEvent(screen, posX, posY, isDown, isUp, button, eventU
             local dx   = cursor.currentHitX - position.x
             local dz   = cursor.currentHitZ - position.z
             local dist = math.sqrt(dx * dx + dz * dz)
-            local ringRadius    = self.RING_RADIUS or 5.0
+            local ringRadius    = self.ringRadius or self.RING_RADIUS or 5.0
             local ringTolerance = self.RING_HIT_TOLERANCE or 1.5
 
             if math.abs(dist - ringRadius) <= ringTolerance then
@@ -215,7 +216,7 @@ function NXMPR:updateMouseDrag(dt)
         changed = true
     end
 
-    -- Rotation via input actions (keyboard R/F or gamepad D-pad left/right)
+    -- Rotation via input actions (keyboard R/F)
     local rDown = self:isRotateLeftDown()
     local fDown = self:isRotateRightDown()
     local c1, c2 = false, false
